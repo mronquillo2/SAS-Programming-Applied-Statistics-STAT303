@@ -91,12 +91,14 @@ run;
 
 *Building our first model;
 proc logistic data = heart plots(only)=roc;
+class cp (ref = first) / param = ref;
 model output = age cp trtbps chol fbs thalachh;
 run;
 *removed age, chol, and fbs because the p-valued were not statistically significant at alpha = 0.05.
 
 Create new model with variables that are statistically significant and run a stepwise selection;
 proc logistic data = heart plots(only)=roc;
+class cp (ref = first) / param = ref;
 model output = cp trtbps thalachh / selection = stepwise;
 run;
 
@@ -104,10 +106,12 @@ run;
 
 *Building a full model and repeating the process;
 proc logistic data = heart plots(only)=roc;
+class cp restecg slp caa thall (ref = first) / param = ref;
 model output = age trtbps chol thalachh oldpeak cp fbs restecg exng slp caa thall;
 run;
 *removed Age, trtbps, chol, fbs, restecg, slp;
 proc logistic data = heart plots(only)=roc;
+class cp caa thall (ref = first) / param = ref;
 model output = thalachh oldpeak cp exng caa thall / selection = stepwise;
 run;
 
